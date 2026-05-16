@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment & Config
+.env
+.env.local
+
+# Editor & Cache
+.vscode/
+.idea/
+*.swp
+*.swo
+.npm/
+.eslintcache/
+
+# Logs
+logs/
+*.log
+
+# Runtime
+.pids/
+*.pid

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+     <title>Neon Rogue Grid</title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,32 32,60 6,32' fill='%2300e5ff' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
+     <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <div id="game-container">
+         <canvas id="gameCanvas"></canvas>
+
+         <!-- HUD Overlay -->
+         <div id="hud">
+             <div id="hud-top">
+                 <div class="hud-item">
+                     <span class="hud-label">SCORE</span>
+                     <span class="hud-value" id="score-display">0</span>
+                 </div>
+                 <div class="hud-item">
+                     <span class="hud-label">LEVEL</span>
+                     <span class="hud-value" id="level-display">1</span>
+                 </div>
+                 <div class="hud-item">
+                     <span class="hud-label">CORES</span>
+                     <span class="hud-value" id="cores-display">0/1</span>
+                 </div>
+                 <div class="hud-item">
+                     <span class="hud-label">HIGH</span>
+                     <span class="hud-value" id="highscore-display">0</span>
+                 </div>
+             </div>
+             <div id="hud-bottom">
+                  <div class="hud-item" style="cursor:pointer" id="mute-btn"><span class="hud-label">🔊</span></div>
+                 <div class="health-bar-container">
+                     <div class="health-bar-bg"></div>
+                     <div class="health-bar-fill" id="health-bar"></div>
+                 </div>
+                 <div class="dash-bar-container">
+                     <div class="dash-bar-bg"></div>
+                     <div class="dash-bar-fill" id="dash-bar"></div>
+                 </div>
+             </div>
+         </div>
+
+         <!-- Pause Button (mobile) -->
+         <button id="pause-btn" class="mobile-only">⏸</button>
+
+         <!-- Mobile Touch Controls -->
+         <div id="touch-controls" class="mobile-only">
+             <div class="dpad">
+                 <button class="dpad-btn up" data-dir="up">▲</button>
+                 <button class="dpad-btn left" data-dir="left">◀</button>
+                 <button class="dpad-btn down" data-dir="down">▼</button>
+                 <button class="dpad-btn right" data-dir="right">▶</button>
+             </div>
+             <button id="dash-btn" class="touch-dash-btn">DASH</button>
+         </div>
+
+         <!-- Main Menu Overlay -->
+         <div id="main-menu" class="overlay">
+             <h1 class="title">NEON ROGUE GRID</h1>
+             <p class="subtitle">Collect all CORES to complete each level. Dash through enemies to destroy them!</p>
+             <button class="menu-btn" id="start-btn">START GAME</button>
+             <div class="controls-info">
+                 <p>WASD / Arrow Keys to move</p>
+                 <p>SPACE or K to dash (destroy enemies on contact)</p>
+                 <p>ESC or P to pause</p>
+             </div>
+         </div>
+
+         <!-- Pause Overlay -->
+         <div id="pause-overlay" class="overlay hidden">
+             <h2 class="overlay-title">PAUSED</h2>
+             <button class="menu-btn" id="resume-btn">RESUME</button>
+             <button class="menu-btn" id="restart-btn-pause">RESTART</button>
+         </div>
+
+         <!-- Game Over Overlay -->
+         <div id="game-over-overlay" class="overlay hidden">
+             <h2 class="overlay-title game-over-text">GAME OVER</h2>
+             <div class="stats-display">
+                 <p>Score: <span id="final-score">0</span></p>
+                 <p>Level Reached: <span id="final-level">1</span></p>
+                 <p id="new-highscore" class="hidden">★ NEW HIGH SCORE! ★</p>
+             </div>
+             <button class="menu-btn" id="restart-btn-over">TRY AGAIN</button>
+         </div>
+
+         <!-- Level Complete Overlay -->
+         <div id="level-overlay" class="overlay hidden">
+             <h2 class="overlay-title level-complete-text">LEVEL COMPLETE!</h2>
+             <p id="level-score-display">Score: 0</p>
+             <button class="menu-btn" id="next-level-btn">NEXT LEVEL</button>
+         </div>
+     </div>
+
+     <script src="game.js"></script>
+</body>
+</html>

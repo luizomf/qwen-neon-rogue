@@ -1,0 +1,89 @@
+# Neon Rogue Grid
+
+A fast-paced, neon-styled top-down arena survival game built with plain HTML, CSS, and JavaScript.
+
+## How to Run
+
+1. Clone or copy this folder to your local machine.
+2. Open `index.html` in any modern web browser (Chrome, Firefox, Safari, Edge).
+3. No server needed — just double-click the file!
+
+> **Tip:** For the best experience, open it fullscreen in Chrome/Firefox on desktop, or play directly on mobile.
+
+## Objective
+
+**Collect all CORES (yellow diamonds) in each level to complete it.** Each level has a HUD counter showing how many cores you've collected out of the total needed (e.g., `CORES 2/5`). Once you collect them all, a "Level Complete" screen appears and you advance to the next, harder level.
+
+## Controls
+
+### Desktop
+| Key | Action |
+|-----|--------|
+| `W` / `↑` / `Arrow Up` | Move up |
+| `S` / `↓` / `Arrow Down` | Move down |
+| `A` / `←` / `Arrow Left` | Move left |
+| `D` / `→` / `Arrow Right` | Move right |
+| `SPACE` or `K` | Dash (your attack!) |
+| `ESC` or `P` | Pause / Resume |
+
+### Mobile
+- Use the **on-screen D-pad** to move.
+- Tap the **DASH** button to dash and destroy enemies.
+- Tap the **⏸** button to pause.
+
+## Gameplay
+
+### Dash = Your Attack
+You do not have a separate weapon — your **dash is your attack**. Press SPACE/K (or tap the DASH button on mobile) to surge forward at high speed. While dashing, you are invulnerable to damage and **passing through an enemy will destroy them instantly** with an explosive particle effect. Dashes have a cooldown (shown by the purple/blue bar in the HUD).
+
+Timing is key: dash *through* enemies rather than away from them to fight back!
+
+### Collecting Cores
+Each level spawns several yellow diamond-shaped cores scattered across the arena rooms. Walk over them to collect all of them. The required number scales with the level (at least 3, increasing by +1 per level). The HUD shows your progress as `CORES X/Y`.
+
+### Enemies
+| Enemy | Color | Shape | Behavior |
+|-------|-------|-------|----------|
+| **Chaser** | 🔴 Red | Triangle | Relentlessly pursues you |
+| **Bouncer** | 🟠 Orange | Square | Moves in straight lines, bounces off walls unpredictably |
+| **Spawner** | 🟣 Purple | Hexagon | Stays at range, spawns additional chasers periodically |
+| **Shooter** | 🟢 Green | Pentagon | Keeps distance and fires projectiles at you |
+
+### Tips
+- Use dashes to destroy enemies — dash through them!
+- Dash also makes you invulnerable for its brief duration — use it to slip past enemies or dodge projectiles.
+- The dash cooldown bar (purple/blue) shows when you can dash again.
+- Collecting all cores before losing all your health is the key to survival.
+
+### Scoring
+
+- Collecting a core: `5 × current level` points.
+- Completing a level: `50 × current level` bonus points.
+- Destroying an enemy with dash: double score (`2 × base value`).
+- Your high score is saved in your browser's localStorage.
+
+## Features
+
+- Procedurally generated levels with rooms and obstacles
+- 4 distinct enemy AI types with different behaviors
+- Dash ability with cooldown — used as both attack and dodge
+- Particle effects on damage, collection, dashing, spawning, and kills
+- Responsive design — plays on both desktop and mobile
+- Smooth neon visual style with glow effects
+- HUD displays cores collected, health, dash cooldown, score, level, and high score
+- Pause, restart, and next-level flow
+
+## Tech
+
+Built entirely with vanilla HTML5 Canvas, CSS3, and JavaScript ES6+. No frameworks, no libraries, no build tools.
+
+## Development & Credits
+
+- **Model:** `qwen3.6:35b-a3b-mxfp8` (high reasoning effort)
+- **Harness:** Codex CLI (`codex-ollama exec --ephemeral --yolo`)
+- **Environment:** Debian Trixie Slim (Docker container)
+- **Generation Workflow:** Built across 3 iterative prompts:
+   1. **Foundation:** Smoother movement, better viewport scaling, clear title/start screen, distinct enemy shapes/behaviors, improved wall collision, level-complete flow, game-over restart, Web Audio sound effects, and minimal comments.
+   2. **Gameplay Loop Fix:** Clear objective via HUD (`CORES X/Y`), guaranteed fair spawning (no cores on walls/unreachable tiles), dash implemented as the primary weapon with visual feedback, and README updated to explain mechanics.
+   3. **Polish:** Direct chat iteration adding immersive sound design & audio feedback tuning.
+- **Tech Stack:** Pure HTML5 Canvas + CSS3 + Vanilla JS ES6+. Zero external assets, CDNs, or build tools. Fully offline-capable after initial load.
