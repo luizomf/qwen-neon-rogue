@@ -80,10 +80,67 @@ Built entirely with vanilla HTML5 Canvas, CSS3, and JavaScript ES6+. No framewor
 ## Development & Credits
 
 - **Model:** `qwen3.6:35b-a3b-mxfp8` (high reasoning effort)
-- **Harness:** Codex CLI (`codex-ollama exec --ephemeral --yolo`)
+- **Harness:** Codex CLI (all single shot ephemeral)
 - **Environment:** Debian Trixie Slim (Docker container)
-- **Generation Workflow:** Built across 3 iterative prompts:
-   1. **Foundation:** Smoother movement, better viewport scaling, clear title/start screen, distinct enemy shapes/behaviors, improved wall collision, level-complete flow, game-over restart, Web Audio sound effects, and minimal comments.
-   2. **Gameplay Loop Fix:** Clear objective via HUD (`CORES X/Y`), guaranteed fair spawning (no cores on walls/unreachable tiles), dash implemented as the primary weapon with visual feedback, and README updated to explain mechanics.
-   3. **Polish:** Direct chat iteration adding immersive sound design & audio feedback tuning.
+
+### Generation Prompts
+
+Built across these prompts:
+
+#### Prompt 1
+
+```bash
+cat <<'EOF' | just run codex-ollama exec --ephemeral --yolo
+Open the existing qwen-neon-rogue project and improve it as a real playable game.
+
+Do not rewrite everything from scratch unless necessary. Preserve the plain HTML/CSS/JS setup.
+
+Focus on:
+- Better game feel: smoother movement, fair enemy speed, clear dash feedback.
+- Make the arena fit the viewport better without hiding HUD or controls.
+- Add a title/start screen and a short controls panel.
+- Make enemies visibly different by shape, color, movement, and behavior.
+- Ensure enemies do not spawn too close to the player.
+- Make walls/collisions feel solid and predictable.
+- Add a clear next-level moment when all cores are collected.
+- Add game-over screen with restart.
+- Add simple sound effects using Web Audio API only, no external files.
+- Add comments only where they clarify non-obvious logic.
+- Update README.md with what changed.
+
+After editing, review the code yourself and fix obvious bugs.
+EOF
+```
+
+#### Prompt 2
+
+```bash
+cat <<'EOF' | just run codex-ollama exec --ephemeral --yolo
+Open the existing qwen-neon-rogue project and improve it as a real playable game.
+
+Do not rewrite everything from scratch unless necessary. Preserve the plain HTML/CSS/JS setup.
+
+Focus on:
+- Better game feel: smoother movement, fair enemy speed, clear dash feedback.
+- Make the arena fit the viewport better without hiding HUD or controls.
+- Add a title/start screen and a short controls panel.
+- Make enemies visibly different by shape, color, movement, and behavior.
+- Ensure enemies do not spawn too close to the player.
+- Make walls/collisions feel solid and predictable.
+- Add a clear next-level moment when all cores are collected.
+- Add game-over screen with restart.
+- Add simple sound effects using Web Audio API only, no external files.
+- Add comments only where they clarify non-obvious logic.
+- Update README.md with what changed.
+
+After editing, review the code yourself and fix obvious bugs.
+EOF
+```
+
+#### Prompt 3
+
+Via chat: add sound.
+
+### Technical Notes
+
 - **Tech Stack:** Pure HTML5 Canvas + CSS3 + Vanilla JS ES6+. Zero external assets, CDNs, or build tools. Fully offline-capable after initial load.
