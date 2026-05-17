@@ -91,24 +91,35 @@ Built across these prompts:
 
 ```bash
 cat <<'EOF' | just run codex-ollama exec --ephemeral --yolo
-Open the existing qwen-neon-rogue project and improve it as a real playable game.
+Create a complete playable browser game in a new folder named qwen-neon-rogue.
 
-Do not rewrite everything from scratch unless necessary. Preserve the plain HTML/CSS/JS setup.
+Build it with plain HTML, CSS, and JavaScript only. No npm, no external assets, no CDN.
 
-Focus on:
-- Better game feel: smoother movement, fair enemy speed, clear dash feedback.
-- Make the arena fit the viewport better without hiding HUD or controls.
-- Add a title/start screen and a short controls panel.
-- Make enemies visibly different by shape, color, movement, and behavior.
-- Ensure enemies do not spawn too close to the player.
-- Make walls/collisions feel solid and predictable.
-- Add a clear next-level moment when all cores are collected.
-- Add game-over screen with restart.
-- Add simple sound effects using Web Audio API only, no external files.
-- Add comments only where they clarify non-obvious logic.
-- Update README.md with what changed.
+Game idea: "Neon Rogue Grid"
+- Top-down arena game on a canvas.
+- Player moves with WASD/arrows and can also be controlled with touch buttons on mobile.
+- Player collects energy cores.
+- Enemies chase the player with simple but believable AI.
+- Add at least 3 enemy types with different behavior.
+- Add obstacles/walls and collision.
+- Add a dash ability with cooldown.
+- Add score, health, level, high score via localStorage.
+- Add pause, game over, restart, and next-level flow.
+- Add particles or visual effects when collecting cores, dashing, or taking damage.
+- Add simple procedural level generation so each level feels different.
+- Make it responsive and playable on desktop and mobile.
+- Keep the visual style polished: dark background, neon colors, readable HUD, smooth animations.
 
-After editing, review the code yourself and fix obvious bugs.
+Files:
+- index.html
+- styles.css
+- game.js
+- README.md with run instructions and control list.
+
+Important:
+- Make it actually playable by opening index.html in a browser.
+- Keep code readable and organized.
+- Do not ask questions. Implement the full game.
 EOF
 ```
 
